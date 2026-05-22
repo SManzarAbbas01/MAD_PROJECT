@@ -1,0 +1,178 @@
+
+<style>
+.rm-wrap{padding:8px 0;font-family:var(--font-sans)}
+.rm-phase{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.rm-phase-pill{padding:4px 14px;border-radius:20px;font-size:12px;font-weight:500}
+.rm-phase-line{flex:1;height:1px;background:var(--color-border-tertiary)}
+.rm-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.rm-cards.single{grid-template-columns:1fr}
+.rm-card{border:1px solid var(--color-border-tertiary);border-radius:12px;padding:14px 16px;background:var(--color-background-secondary)}
+.rm-card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.rm-card-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin-bottom:8px;font-weight:500}
+.rm-prompt{background:var(--color-background-tertiary);border-radius:8px;padding:10px 12px;font-size:11.5px;color:var(--color-text-secondary);line-height:1.6;font-family:var(--font-mono);cursor:pointer;border:1px solid var(--color-border-tertiary);transition:border-color 0.15s}
+.rm-prompt:hover{border-color:var(--color-border-primary)}
+.rm-copy-hint{font-size:10px;color:var(--color-text-tertiary);margin-top:5px;text-align:right}
+.rm-note{font-size:11.5px;color:var(--color-text-secondary);margin-top:6px;line-height:1.5}
+.p1{background:#EEEDFE;color:#3C3489}.p2{background:#E1F5EE;color:#085041}.p3{background:#FAECE7;color:#712B13}.p4{background:#FBEAF0;color:#72243E}.p5{background:#EAF3DE;color:#27500A}
+.ph1{color:#3C3489}.ph2{color:#085041}.ph3{color:#712B13}.ph4{color:#72243E}.ph5{color:#27500A}
+.copied{color:var(--color-text-success)!important}
+</style>
+<div class="rm-wrap">
+
+  <div class="rm-phase">
+    <span class="rm-phase-pill p1 ph1">Step 1 — Project setup</span>
+    <span class="rm-phase-line"></span>
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Day 1</span>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">Create the project</div>
+      <span class="rm-card-tag p1 ph1">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a new Android project in Android Studio with Kotlin and Jetpack Compose. Set compileSdk to 35, minSdk to 26. Add dependencies for Room 2.6.1, Navigation Compose 2.8.5, ViewModel Compose, Material Icons Extended, WorkManager, and DataStore Preferences. Show the full app/build.gradle.kts file."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">Folder structure</div>
+      <span class="rm-card-tag p1 ph1">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Show me the recommended MVVM package structure for a fitness app with 4 features: BMI calculator, water reminder, workout list, and step counter. Create the folder tree with packages: data/entity, data/dao, data/database, data/repository, ui/bmi, ui/water, ui/workout, ui/steps, ui/theme, viewmodel."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+
+  <div class="rm-phase">
+    <span class="rm-phase-pill p2 ph2">Step 2 — Room database</span>
+    <span class="rm-phase-line"></span>
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Day 1–2</span>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">Entities</div>
+      <span class="rm-card-tag p2 ph2">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create 4 Room @Entity data classes in Kotlin: BmiRecord (id, weight, height, bmi, category, date), WaterLog (id, amountMl, date), WorkoutItem (id, name, sets, reps, isCompleted, date), StepRecord (id, steps, goal, date). Use @PrimaryKey autoGenerate=true."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">DAOs</div>
+      <span class="rm-card-tag p2 ph2">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create @Dao interfaces for each entity: BmiDao, WaterDao, WorkoutDao, StepDao. Each should have insert, delete, and getAll (returning Flow<List<Entity>>). WorkoutDao also needs an update function to toggle isCompleted. WaterDao needs getTodayTotal(date: String)."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+  <div class="rm-cards single">
+    <div class="rm-card">
+      <div class="rm-card-title">AppDatabase + Repositories</div>
+      <span class="rm-card-tag p2 ph2">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create the Room @Database class called AppDatabase that includes all 4 entities and DAOs, version 1, with a singleton companion object. Then create a Repository class for each feature (BmiRepository, WaterRepository, WorkoutRepository, StepRepository) that wraps the DAO calls."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+
+  <div class="rm-phase">
+    <span class="rm-phase-pill p3 ph3">Step 3 — ViewModels</span>
+    <span class="rm-phase-line"></span>
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Day 2–3</span>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">BMI ViewModel</div>
+      <span class="rm-card-tag p3 ph3">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a BmiViewModel using ViewModel and viewModelScope. It should hold weight and height as StateFlow<String>, calculate BMI using the formula weight/(height*height), determine category (Underweight/Normal/Overweight/Obese), save the result to Room via BmiRepository, and expose bmiHistory as StateFlow<List<BmiRecord>>."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">Water ViewModel</div>
+      <span class="rm-card-tag p3 ph3">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a WaterViewModel with a daily goal of 2000ml stored in DataStore. Expose todayTotal as StateFlow<Int> from Room. Add a logWater(amount: Int) function. Calculate progress as a Float (0f to 1f). Also schedule a WorkManager periodic notification every 2 hours reminding the user to drink water."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">Workout ViewModel</div>
+      <span class="rm-card-tag p3 ph3">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a WorkoutViewModel that loads today's WorkoutItems from Room. Add functions: addWorkout(name, sets, reps), toggleComplete(item), deleteWorkout(item). Pre-populate with 5 default exercises if today's list is empty (Push-ups, Squats, Plank, Jumping Jacks, Crunches)."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">Step Counter ViewModel</div>
+      <span class="rm-card-tag p3 ph3">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a StepViewModel that uses Android's TYPE_STEP_COUNTER sensor via SensorEventListener. Register the sensor in the ViewModel, expose currentSteps and dailyGoal (default 8000) as StateFlow<Int>. Calculate progress as Float. Save daily steps to Room at end of day. Handle ACTIVITY_RECOGNITION permission check."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+
+  <div class="rm-phase">
+    <span class="rm-phase-pill p4 ph4">Step 4 — Screens (UI)</span>
+    <span class="rm-phase-line"></span>
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Day 3–5</span>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">BMI Screen</div>
+      <span class="rm-card-tag p4 ph4">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Jetpack Compose BmiScreen. Include two OutlinedTextFields for weight (kg) and height (m), a Calculate button, and a result Card showing BMI value and category with a color (green=Normal, yellow=Overweight, red=Obese, blue=Underweight). Below, show a LazyColumn of past BMI records with date. Use Material 3 components."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">Water Screen</div>
+      <span class="rm-card-tag p4 ph4">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Jetpack Compose WaterScreen with a large circular progress indicator showing today's water intake vs goal. Add 4 quick-add buttons: +150ml, +200ml, +250ml, +350ml. Show current intake and goal as text (e.g. 600ml / 2000ml). Add an animated wave or fill effect using animateFloatAsState. Use a blue color theme."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">Workout Screen</div>
+      <span class="rm-card-tag p4 ph4">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Compose WorkoutScreen with a LazyColumn of WorkoutCards. Each card shows exercise name, sets x reps, and a checkbox to mark complete (strike-through text when done). Add a FloatingActionButton to open a bottom sheet dialog for adding a custom exercise. Show a completion counter at the top (e.g. 3/5 done)."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">Step Counter Screen</div>
+      <span class="rm-card-tag p4 ph4">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Compose StepScreen with a large animated circular progress ring (Canvas API) showing steps vs goal. Display step count in the center in large bold text. Add a motivational message based on progress (e.g. 'Keep going!' at 50%). Show estimated calories burned (steps * 0.04). Add a goal-setting dialog with a TextField."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+
+  <div class="rm-phase">
+    <span class="rm-phase-pill p5 ph5">Step 5 — Navigation &amp; theme</span>
+    <span class="rm-phase-line"></span>
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Day 5–6</span>
+  </div>
+  <div class="rm-cards">
+    <div class="rm-card">
+      <div class="rm-card-title">Bottom navigation</div>
+      <span class="rm-card-tag p5 ph5">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Jetpack Compose bottom navigation bar with 4 tabs: BMI (icon: Monitor Weight), Water (icon: Water Drop), Workout (icon: FitnessCenter), Steps (icon: DirectionsWalk). Use NavigationBar and NavigationBarItem from Material 3. Set up NavHost with NavController connecting all 4 screens. Keep back stack clean with saveState and restoreState."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+    <div class="rm-card">
+      <div class="rm-card-title">App theme</div>
+      <span class="rm-card-tag p5 ph5">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Create a Material 3 theme for the fitness app with a custom color scheme. Primary color: deep teal (#00796B), secondary: orange (#FF6F00). Support dark mode with darkColorScheme. Set up typography with a custom font (Nunito from Google Fonts). Create a splash screen that shows the app logo for 1.5 seconds using SplashScreen API."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+    </div>
+  </div>
+  <div class="rm-cards single">
+    <div class="rm-card">
+      <div class="rm-card-title">Final polish prompt</div>
+      <span class="rm-card-tag p5 ph5">Gemini prompt</span>
+      <div class="rm-prompt" onclick="copy(this)">"Review my Android fitness app and add: 1) AnimatedVisibility for result cards appearing, 2) animateFloatAsState for all progress bars, 3) a Dashboard home screen showing summary cards for all 4 features (today's BMI, water %, workout completion, step count), 4) proper error handling for empty states with illustrated empty state composables."</div>
+      <div class="rm-copy-hint">tap to copy</div>
+      <div class="rm-note">Use this as your final Gemini prompt after all features work — it ties everything together.</div>
+    </div>
+  </div>
+
+</div>
+<script>
+function copy(el){
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    const hint = el.nextElementSibling;
+    hint.textContent = 'copied!';
+    hint.classList.add('copied');
+    setTimeout(()=>{hint.textContent='tap to copy';hint.classList.remove('copied')},2000);
+  });
+}
+</script>
